@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection</title>
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-color:#f8f9fa ;font-family:Arial, sans-serif;">
+
+    <div class="container mt-5">
+        <div class="text-center">
+            <h1 class="mb-4" style="color: #343a40;">📰 Fake News Detection</h1>
+            <p class="mb-4" style="font-size: 18px;">Enter a news headline or article to check if it's Real or Fake</p>
+        </div>
+
+        <form method="post" style="max-width: 700px; margin: auto;">
+            {% csrf_token %}
+            <div class="mb-3">
+                <textarea name="text_data" class="form-control" rows="6" placeholder="Paste news content here..." required></textarea>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Check News</button>
+            </div>
+        </form>
+
+        {% if label %}
+  {% if label == "Real" %}
+    <div class="alert alert-success mt-4" style="max-width: 700px; margin: auto;">
+  {% else %}
+    <div class="alert alert-danger mt-4" style="max-width: 700px; margin: auto;">
+  {% endif %}
+      <strong>Result:</strong> This news is <strong>{{ label }}</strong>.
+    </div>
+{% endif %}
+    </div>
+
+</body>
+</html>
